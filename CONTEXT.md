@@ -57,8 +57,8 @@ A Badakan recipient whose app dossier is validated (`valid` / `validationStep CO
 _Avoid_: profil validé (unqualified), validé MediJob, COMPLETED (as UI label), valider (unqualified)
 
 **Candidate origin**:
-How the Candidate entered the CVthèque. Origin App means created or linked from an App-validated Badakan recipient. Distinct from Candidate status and from AppProfile ACCEPTE.
-_Avoid_: vient de l'app (as a status), source (unqualified), InterimProfile (not a person entity)
+How the Candidate entered the CVthèque: CRM, App (from an App-validated Badakan recipient), or T4S (Tool4Staffing import). Distinct from Candidate status; matching a T4S row to an existing App Candidate does not change origin App.
+_Avoid_: vient de l'app (as a status), source (unqualified), import (as a status), InterimProfile
 
 **Hireflix invitation**:
 A one-shot outbound video-interview invite on an AppProfile, always the same Hireflix Position. It is owed once an email exists (wait if missing; includes profiles already in the inbox), only while the AppProfile is EN_ATTENTE, and complete only when the Hireflix URL and the Brevo mail both succeed. Accept or ignore before completion cancels it (no mail). It is not a qualification and does not track whether the person recorded the video. Completeness is visible on the Profils app inbox. Medijob mail is the required notification; Hireflix does not email. A calendar-booking SMS (Google Calendar slot) may go out after that mail when `HIREFLIX_CALENDAR_SMS=true`, only for new EN_ATTENTE AppProfiles that are not yet in the CVthèque; profiles present at rollout are marked already sent. Missing phone or SMS failure does not fail the invitation. A recruiter may send that same SMS to `HIREFLIX_CALENDAR_SMS_TEST_PHONE` from a Profil app fiche (local/Preview only). Distinct from Interview.
