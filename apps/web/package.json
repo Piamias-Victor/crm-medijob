@@ -12,6 +12,7 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
     "db:seed:referential": "tsx scripts/seed-referential.ts",
+    "t4s:import": "tsx scripts/t4s-import.ts",
     "db:seed:users": "tsx prisma/seed-users-only.ts",
     "db:seed:demo": "tsx prisma/seed-demo-rich-run.ts",
     "db:create-admin": "tsx prisma/create-admin.ts",

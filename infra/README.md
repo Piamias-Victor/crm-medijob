@@ -20,6 +20,15 @@
 #   S3_DOCUMENTS_BUCKET="$(tofu output -raw documents_bucket)"
 #   S3_DOCUMENTS_REGION=eu-west-3
 #
+# Recette (2e DB AWS, wipe T4S par t4sId) :
+#   terraform workspace new recette
+#   cp terraform.recette.tfvars.example terraform.tfvars  # éditer CIDR
+#   terraform apply
+#   DATABASE_URL="$(terraform output -raw database_url)"
+#   cd ../apps/web && pnpm exec prisma migrate deploy && pnpm db:seed:referential
+# Dry-run import :
+#   pnpm exec tsx scripts/t4s-import.ts --dump=/path/to/export --dry-run --sample
+#
 # Hybrid (recommandé) — Next sur Vercel, DB/S3 AWS :
 #   tofu apply   # IAM user vercel + clés S3
 #   Voir VERCEL_ENV.md

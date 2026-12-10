@@ -42,6 +42,7 @@ export function toCandidateProfilePayload(candidate: CandidateProfileRecord) {
     referentId: candidate.referentId,
     referentName: candidate.referent?.name ?? null,
     cvUrl: candidate.cvUrl,
+    hasPhoto: Boolean(candidate.photoUrl),
     nir: candidate.nir,
     iban: candidate.iban,
     cvSummary: candidate.cvSummary,

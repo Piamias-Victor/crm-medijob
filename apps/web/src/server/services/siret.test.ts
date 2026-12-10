@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect, vi } from 'vitest'
-import { searchSiret } from '@/server/services/siret'
+import { searchPharmacySiret, searchSiret } from '@/server/services/siret'
 
 const apiResponse = {
   results: [
@@ -12,6 +12,9 @@ const apiResponse = {
         code_postal: '75002',
         libelle_commune: 'PARIS',
       },
+      activite_principale: '47.73Z',
+      etat_administratif: 'A',
+      nature_juridique: '5485',
     },
   ],
 }
@@ -34,6 +37,9 @@ describe('searchSiret', () => {
         address: '10 RUE DE LA PAIX',
         city: 'PARIS',
         postalCode: '75002',
+        naf: '47.73Z',
+        etat: 'A',
+        legalNature: '5485',
       },
     ])
   })
@@ -42,9 +48,28 @@ describe('searchSiret', () => {
     const fetcher = fakeFetch(apiResponse)
     await searchSiret('du centre', fetcher)
 
-    expect(fetcher).toHaveBeenCalledWith(
-      expect.stringContaining('recherche-entreprises.api.gouv.fr/search?q=du%20centre'),
-    )
+    const url = String(fetcher.mock.calls[0]?.[0])
+    expect(url).toContain('recherche-entreprises.api.gouv.fr/search?')
+    expect(url).toContain('q=du+centre')
+  })
+
+  it('filters pharmacy lookup by postal code', async () => {
+    const fetcher = fakeFetch(apiResponse)
+    await searchPharmacySiret('Pharmacie Dupont', '69003', fetcher)
+    const url = String(fetcher.mock.calls[0]?.[0])
+    expect(url).toContain('code_postal=69003')
+    expect(url).toContain('per_page=25')
+  })
+
+  it('retries after HTTP 429 then returns results', async () => {
+    const fetcher = vi
+      .fn()
+      .mockResolvedValueOnce({ ok: false, status: 429, json: async () => ({}) })
+      .mockResolvedValueOnce({ ok: true, json: async () => apiResponse })
+    const wait = vi.fn().mockResolvedValue(undefined)
+    const results = await searchSiret('pharmacie', fetcher as unknown as typeof fetch, wait)
+    expect(results[0]?.siret).toBe('12345678900012')
+    expect(wait).toHaveBeenCalled()
   })
 
   it('returns an empty list when the API has no results', async () => {

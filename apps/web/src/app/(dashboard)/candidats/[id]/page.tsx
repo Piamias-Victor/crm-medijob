@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import { createServerCaller } from '@/lib/trpc/server'
 import { CandidateDetailPage } from '@/components/organisms/CandidateDetailPage'
 import { parseCvthequeBackHref } from '@/lib/cvtheque-candidate-href'
+import { loadCandidateDetail } from '@/server/candidate/load-candidate-detail'
 
 type Props = {
   params: Promise<{ id: string }>
@@ -11,26 +12,17 @@ type Props = {
 export default async function Page({ params, searchParams }: Props) {
   const { id } = await params
   const { back } = await searchParams
-  const caller = await createServerCaller()
-  const [profile, referentials, activities, documents, interviews, comments] = await Promise.all([
-    caller.candidate.getById({ id }),
-    caller.candidate.referentials(),
-    caller.activityLog.listByEntity({ entityType: 'CANDIDATE', entityId: id }),
-    caller.document.listByEntity({ entityType: 'CANDIDATE', entityId: id }),
-    caller.interview.listByCandidate({ candidateId: id }),
-    caller.candidate.listComments({ id }),
-  ])
-
-  if (!profile) notFound()
+  const data = await loadCandidateDetail(await createServerCaller(), id)
+  if (!data) notFound()
 
   return (
     <CandidateDetailPage
-      profile={profile}
-      referentials={referentials}
-      activities={activities}
-      documents={documents}
-      interviews={interviews}
-      comments={comments}
+      profile={data.profile}
+      referentials={data.referentials}
+      activities={data.activities}
+      documents={data.documents}
+      interviews={data.interviews}
+      comments={data.comments}
       backHref={parseCvthequeBackHref(back)}
     />
   )

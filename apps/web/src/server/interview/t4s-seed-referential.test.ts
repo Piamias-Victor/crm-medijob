@@ -20,7 +20,7 @@ describe('T4S import referential seed', () => {
   })
 
   it('adds T4S groupements and contact roles', () => {
-    expect(GROUPEMENTS).toEqual(expect.arrayContaining(['Apothical', 'Totum', 'Boticinal']))
+    expect(GROUPEMENTS).toEqual(expect.arrayContaining(['Cos', 'Apothical', 'Totum', 'Boticinal']))
     expect(CONTACT_ROLES).toEqual(expect.arrayContaining(['Directeur', 'Dirigeant']))
   })
 })

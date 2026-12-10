@@ -42,6 +42,7 @@ const baseProfile: CandidateProfilePayload = {
   referentId: 'u1',
   referentName: 'Recruteur',
   cvUrl: null,
+  hasPhoto: false,
   nir: null,
   iban: null,
   cvSummary: null,

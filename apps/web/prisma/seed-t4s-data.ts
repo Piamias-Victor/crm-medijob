@@ -1,6 +1,7 @@
 export const T4S_SOFTWARES = ['Pharmagest', 'Vindilis', 'Pharmony'] as const
 
 export const T4S_GROUPEMENTS = [
+  'Cos',
   'Apothical',
   'Totum',
   'Boticinal',

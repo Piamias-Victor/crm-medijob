@@ -61,6 +61,12 @@ describe('toCandidateProfilePayload', () => {
     expect(payload.origin).toBe('APP')
   })
 
+  it('exposes hasPhoto without leaking the private photoUrl', () => {
+    const payload = toCandidateProfilePayload({ ...baseProfile, photoUrl: 's3://t4s/photo' })
+    expect(payload.hasPhoto).toBe(true)
+    expect(payload).not.toHaveProperty('photoUrl')
+  })
+
   it('exposes NIR and IBAN on the fiche payload', () => {
     const payload = toCandidateProfilePayload({
       ...baseProfile,

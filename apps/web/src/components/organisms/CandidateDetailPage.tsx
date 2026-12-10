@@ -7,6 +7,7 @@ import { DetailPageHeader } from '@/components/molecules/DetailPageHeader'
 import { EntityDetailShell } from '@/components/molecules/EntityDetailShell'
 import { CandidatePresentModals } from '@/components/organisms/CandidatePresentModals'
 import { CandidateDetailHeaderActions } from '@/components/molecules/CandidateDetailHeaderActions'
+import { candidatePhotoApiPath } from '@/lib/candidate-photo-url'
 import { DEFAULT_MOBILITY_RADIUS_KM } from '@/view-models/candidate-mobility'
 import { candidateBlacklistHeaderChips } from '@/view-models/candidate-blacklist-header-chips'
 import type { ActivityLogPromptPayload } from '@/components/molecules/email-button/activity-log-prompt-payload'
@@ -52,6 +53,7 @@ export function CandidateDetailPage({
           jobTitle={profile.jobTitleName}
           city={profile.city ?? undefined}
           referentName={profile.referentName ?? undefined}
+          photoSrc={profile.hasPhoto ? candidatePhotoApiPath(profile.id) : undefined}
           chips={candidateBlacklistHeaderChips(profile.effectiveStatus)}
         />
       }

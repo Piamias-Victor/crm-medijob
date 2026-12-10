@@ -64,7 +64,7 @@ export function makeCandidateRepository(db: PrismaClient = defaultDb) {
         take: limit,
         select: candidateMatchingSelect,
       }),
-    listForKanban: (filters: CandidateListFilters = {}, limit = DEFAULT_LIST_LIMIT) =>
+    listForKanban: (filters: CandidateListFilters = {}, limit?: number) =>
       buildCandidateListQuery(db, filters, candidateCvthequeSelect, limit),
     listForExport: async (filters: CandidateListFilters = {}, columnIds: CvthequeExportColumnId[]) =>
       (await buildCandidateListQuery(

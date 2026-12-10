@@ -4,6 +4,10 @@
 - Cahier des charges client : [`../Guide_CRM_V1_Operationnel.csv`](../Guide_CRM_V1_Operationnel.csv)
 - Décisions grill : [`CSV_V1_DECISIONS.md`](CSV_V1_DECISIONS.md)
 - Questions client : [`QUESTIONS_CLIENT_V1.md`](QUESTIONS_CLIENT_V1.md)
+- Import T4S : [`QUESTIONS_CLIENT_T4S_IMPORT.md`](QUESTIONS_CLIENT_T4S_IMPORT.md)
+- Décisions projet T4S : [`T4S_DECISIONS_PROJET.md`](T4S_DECISIONS_PROJET.md) · [HTML](T4S_DECISIONS_PROJET.html)
+- À confirmer client T4S : [`T4S_A_CONFIRMER_CLIENT.md`](T4S_A_CONFIRMER_CLIENT.md) · [HTML séance](T4S_A_CONFIRMER_CLIENT.html)
+- Briefing séance (ce que tu dis) : [`T4S_BRIEFING_SEANCE.md`](T4S_BRIEFING_SEANCE.md)
 - Glossaire : [`../../CONTEXT.md`](../../CONTEXT.md)
 
 ## PRD & issues

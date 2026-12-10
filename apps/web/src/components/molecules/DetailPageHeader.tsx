@@ -2,6 +2,7 @@ import Link from 'next/link'
 import { ArrowLeft, Briefcase, MapPin, User, type LucideIcon } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { SURFACE_GLASS_PANEL } from '@/lib/constants/surface-glass'
+import { DetailPageAvatar } from '@/components/molecules/DetailPageAvatar'
 
 export type DetailMetaChip = {
   icon: LucideIcon
@@ -16,16 +17,8 @@ type Props = {
   jobTitle?: string
   city?: string
   referentName?: string
+  photoSrc?: string
   chips?: DetailMetaChip[]
-}
-
-function initials(name: string): string {
-  return name
-    .split(' ')
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase() ?? '')
-    .join('')
 }
 
 function MetaChip({
@@ -59,6 +52,7 @@ export function DetailPageHeader({
   jobTitle,
   city,
   referentName,
+  photoSrc,
   chips,
 }: Props) {
   return (
@@ -72,9 +66,7 @@ export function DetailPageHeader({
           {backLabel}
         </Link>
         <div className="mt-4 flex items-start gap-4">
-          <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-accent to-accent-hover text-lg font-bold text-accent-fg shadow-md shadow-accent/30">
-            {initials(name) || '?'}
-          </span>
+          <DetailPageAvatar name={name} photoSrc={photoSrc} />
           <div className="min-w-0 space-y-3">
             <h1 className="text-2xl font-bold tracking-tight text-fg">{name}</h1>
             <div className="flex flex-wrap gap-2">
