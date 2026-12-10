@@ -5,16 +5,41 @@ export type ParsedCsv = {
   rows: string[][]
 }
 
-function parseLine(line: string): string[] {
-  const cells: string[] = []
-  let current = ''
+/** Prefer `;` (CRM export). Fall back to `,` when header is comma-heavy (T4S). */
+export function detectCsvSeparator(text: string): string {
+  const line = text.replace(/^\uFEFF/, '').split(/\r?\n/, 1)[0] ?? ''
+  let commas = 0
+  let semis = 0
   let inQuotes = false
-
   for (let i = 0; i < line.length; i++) {
     const char = line[i]
+    if (char === '"') {
+      if (inQuotes && line[i + 1] === '"') {
+        i++
+        continue
+      }
+      inQuotes = !inQuotes
+      continue
+    }
+    if (inQuotes) continue
+    if (char === ',') commas++
+    if (char === ';') semis++
+  }
+  return commas > semis ? ',' : CSV_SEPARATOR
+}
+
+export function parseCsv(text: string): ParsedCsv {
+  const normalized = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n')
+  const separator = detectCsvSeparator(normalized)
+  const table: string[][] = []
+  let cells: string[] = []
+  let current = ''
+  let inQuotes = false
+  for (let i = 0; i < normalized.length; i++) {
+    const char = normalized[i]
     if (inQuotes) {
       if (char === '"') {
-        if (line[i + 1] === '"') {
+        if (normalized[i + 1] === '"') {
           current += '"'
           i++
         } else {
@@ -29,24 +54,26 @@ function parseLine(line: string): string[] {
       inQuotes = true
       continue
     }
-    if (char === CSV_SEPARATOR) {
+    if (char === separator) {
       cells.push(current)
+      current = ''
+      continue
+    }
+    if (char === '\n') {
+      flushRow(table, cells, current)
+      cells = []
       current = ''
       continue
     }
     current += char
   }
-  cells.push(current)
-  return cells
+  flushRow(table, cells, current)
+  if (table.length === 0) return { headers: [], rows: [] }
+  const [headers, ...rows] = table
+  return { headers: headers ?? [], rows }
 }
 
-export function parseCsv(text: string): ParsedCsv {
-  const normalized = text.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n')
-  const lines = normalized.split('\n').filter((line) => line.trim().length > 0)
-  if (lines.length === 0) return { headers: [], rows: [] }
-  const [headerLine, ...dataLines] = lines
-  return {
-    headers: parseLine(headerLine),
-    rows: dataLines.map(parseLine),
-  }
+function flushRow(table: string[][], cells: string[], current: string) {
+  const row = [...cells, current]
+  if (row.some((cell) => cell.trim().length > 0)) table.push(row)
 }

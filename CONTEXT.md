@@ -82,7 +82,7 @@ _Avoid_: RESULTAT, résultat d'appel (as entity), ActivityLog (that's the CRM no
 
 
 **Candidate origin**:
-How the Candidate entered the CVthèque. Origin App means created or linked from an App-validated Badakan recipient. Distinct from Candidate status and from AppProfile ACCEPTE.
+How the Candidate entered the CVthèque: CRM, App (from an App-validated Badakan recipient), or T4S (Tool4Staffing import). Distinct from Candidate status; matching a T4S row to an existing App Candidate does not change origin App.
 _Avoid_: vient de l'app (as a status), source (unqualified), InterimProfile (not a person entity)
 
 
@@ -103,7 +103,7 @@ An admin-defined rule that a Candidate with a given JobTitle can match a Mission
 _Avoid_: Correspondance métier, matching métier (as entity name)
 
 **Mission**:
-A staffing need at a Pharmacy — any contract type (CDI, CDD, intérim, vacation), with a structured JobTitle. Tracked operationally from identification through placement or cancellation. Created by a recruiter in the CRM — not imported from Badakan.
+A staffing need at a Pharmacy — any contract type (CDI, CDD, intérim, vacation), with a structured JobTitle. Tracked operationally from identification through placement or cancellation. Created by a recruiter in the CRM, or imported from T4S (`Mission.t4sId`) — not imported from Badakan.
 _Avoid_: Poste, besoin, vacation (as entity name), annonce, Badakan mission
 
 **Badakan mission**:

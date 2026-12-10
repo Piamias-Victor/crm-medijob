@@ -1,6 +1,6 @@
 import { MISSION_STATUS_ORDER, STATUS_LABELS } from '@/lib/mission-options'
 import { isTerminalMissionStatus } from '@/lib/kanban-terminal'
-import { formatDateFr } from '@/view-models/format-date-fr'
+import { formatDateTimeFr } from '@/view-models/format-date-fr'
 import type {
   MissionKanbanCard,
   MissionKanbanColumn,
@@ -47,7 +47,7 @@ export function toMissionListItems(missions: RawMission[]): MissionListItem[] {
     referent: m.referent?.name ?? null,
     startDate: m.startDate,
     createdAt: m.createdAt,
-    createdAtLabel: formatDateFr(m.createdAt),
+    createdAtLabel: formatDateTimeFr(m.createdAt),
   }))
 }
 

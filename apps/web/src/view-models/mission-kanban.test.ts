@@ -40,8 +40,8 @@ describe('toMissionListItems', () => {
       contractType: 'CDI',
       referent: 'Référent Demo',
       startDate: new Date('2025-01-15'),
-      createdAt: new Date('2025-01-10'),
-      createdAtLabel: '10/01/2025',
+      createdAt: new Date('2025-01-10T12:00:00.000Z'),
+      createdAtLabel: '10/01/2025 13:00',
     })
   })
 })

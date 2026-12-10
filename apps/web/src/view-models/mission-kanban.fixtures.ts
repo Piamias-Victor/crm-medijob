@@ -8,7 +8,7 @@ export function mission(over: Partial<RawMission> = {}): RawMission {
     status: 'A_POURVOIR',
     contractType: 'CDI',
     startDate: new Date('2025-01-15'),
-    createdAt: new Date('2025-01-10'),
+    createdAt: new Date('2025-01-10T12:00:00.000Z'),
     jobTitle: { name: 'Pharmacien' },
     pharmacy: { name: 'Pharmacie du Centre', city: 'Lyon', latitude: null, longitude: null },
     referent: { name: 'Référent Demo' },

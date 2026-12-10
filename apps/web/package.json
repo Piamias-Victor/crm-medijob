@@ -15,7 +15,10 @@
     "db:seed:users": "tsx prisma/seed-users-only.ts",
     "db:seed:demo": "tsx prisma/seed-demo-rich-run.ts",
     "db:create-admin": "tsx prisma/create-admin.ts",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "t4s:import": "tsx scripts/t4s-import.ts",
+    "t4s:import-missions": "tsx scripts/t4s-import-missions.ts",
+    "t4s:backfill-created-at": "tsx scripts/t4s-backfill-created-at.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

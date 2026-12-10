@@ -1,7 +1,7 @@
 import type { RawCandidate } from '@/view-models/candidate-kanban.types'
 import { buildCvthequeCoreFields } from '@/view-models/cvtheque-core-fields'
 import { filterActivePositionings } from '@/lib/kanban-active-positionings'
-import { formatDateFr } from '@/view-models/format-date-fr'
+import { formatDateTimeFr } from '@/view-models/format-date-fr'
 import {
   toEffectiveCandidateStatus,
   type CandidateStatus,
@@ -39,7 +39,7 @@ export function toCandidateTableRow(candidate: RawCandidate, now = new Date()): 
       now,
     ),
     status: toEffectiveCandidateStatus(candidate.status, hasActive),
-    createdAtLabel: formatDateFr(candidate.createdAt),
+    createdAtLabel: formatDateTimeFr(candidate.createdAt),
   }
 }
 

@@ -58,7 +58,7 @@ describe('candidate-list-vm', () => {
         longitude: null,
         availableFrom: null,
         status: 'NOUVEAU',
-        createdAt: new Date('2026-01-15'),
+        createdAt: new Date('2026-01-15T12:00:00.000Z'),
         jobTitle: { name: 'Pharmacien' },
         referent: { name: 'Recruteur' },
         missions: [],
@@ -74,7 +74,7 @@ describe('candidate-list-vm', () => {
       referent: 'Recruteur',
       availability: 'Dès que possible',
       status: 'NOUVEAU',
-      createdAtLabel: '15/01/2026',
+      createdAtLabel: '15/01/2026 13:00',
     })
   })
 })
