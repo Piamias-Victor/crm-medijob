@@ -1,11 +1,9 @@
-# Guide tests V1.5
+# Guide tests V1.7
 
 🖥️ **À utiliser :** [`testing-retest-v1.html`](./testing-retest-v1.html)  
-→ **26 lignes** = orange (#259+#260) + 2 KO restants  
-→ **OK 03/08 exclus** (login etc. pas à refaire)
+→ **84 checks** · sections **8→13 remises À tester**  
+→ #282 mergé **dev + main** (#283)
 
 Copie Downloads : `~/Downloads/medijob-retest-v1.html`
 
-Archive complète (58 OK gardés) : [`testing-manual-v1.html`](./testing-manual-v1.html)
-
-Si vieux localStorage : bouton **Réinit préremplissage**.
+Si vieux localStorage : bouton **Réinit checklist propre**.
