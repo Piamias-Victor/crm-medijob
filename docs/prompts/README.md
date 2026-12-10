@@ -17,9 +17,18 @@ docs/prompts/
 
 | Dossier | Issues |
 |---------|--------|
-| `done/` | #50–#55 · #59–#62 · #64 · #76–#78 |
-| `pending/` | #56 · #58 · #61 · #63 · #65 |
+| `done/` | #50–#55 · #58–#65 · #76–#78 |
+| `pending/` | **#57** · **#66** · **#67** · **#72** · **#73** · #56 · #68–#71 · #74–#75 · #79–#80 |
 
-> **Note** : #60 prompt en `done/` — code fiche pharmacy pas encore sur `dev` ; #61/#63 peuvent nécessiter shell `/pharmacies/[id]`.
+### Remédiation audit (priorité avant backlog features)
+
+| Issue | Prompt | Slice |
+|-------|--------|-------|
+| [#104](https://github.com/Piamias-Victor/crm-medijob/issues/104) | `PROMPT_ISSUE_104.md` | Critical — build + Combobox + merges |
+| [#105](https://github.com/Piamias-Victor/crm-medijob/issues/105) | `PROMPT_ISSUE_105.md` | High — ActivityLog, DatePicker, docs contact |
+| [#106](https://github.com/Piamias-Victor/crm-medijob/issues/106) | `PROMPT_ISSUE_106.md` | Medium — DRY, design system, erreurs |
+| [#107](https://github.com/Piamias-Victor/crm-medijob/issues/107) | `PROMPT_ISSUE_107.md` | Low — polish |
+
+Source : `docs/audits/AUDIT_COHERENCE_2026-06-19.md`
 
 Voir : `docs/ISSUE_DEPENDENCIES.md`
