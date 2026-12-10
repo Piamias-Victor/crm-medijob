@@ -1,26 +1,59 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import { Briefcase } from 'lucide-react'
+import { useRouter } from 'next/navigation'
+import { Briefcase, Plus } from 'lucide-react'
+import { trpc } from '@/lib/trpc/client'
+import { useEntityMutation } from '@/lib/hooks/use-entity-mutation'
+import { Button } from '@/components/atoms/Button'
 import { DashboardPage } from '@/components/molecules/DashboardPage'
 import { ListKanbanShell } from '@/components/molecules/ListKanbanShell'
+import { MissionFormModal } from '@/components/molecules/MissionFormModal'
 import { MissionList } from '@/components/organisms/MissionList'
 import { MissionKanban } from '@/components/organisms/MissionKanban'
 import type { CvView } from '@/components/molecules/ViewToggle'
 import type { MissionListRow } from '@/view-models/mission-list'
 import type { RawMission } from '@/view-models/mission-kanban.types'
 
-type Props = { rows: MissionListRow[]; kanban: RawMission[] }
+type Ref = { id: string; name: string }
 
-export function MissionsPage({ rows, kanban }: Props) {
+type Props = {
+  rows: MissionListRow[]
+  kanban: RawMission[]
+  pharmacies: Ref[]
+  jobTitles: Ref[]
+  recruiters: Ref[]
+}
+
+export function MissionsPage({ rows, kanban, pharmacies, jobTitles, recruiters }: Props) {
+  const router = useRouter()
   const [view, setView] = useState<CvView>('list')
+  const [open, setOpen] = useState(false)
   const description = useMemo(
     () => `${rows.length} mission(s) — liste complète ou kanban par statut.`,
     [rows.length],
   )
+  const refresh = () => {
+    setOpen(false)
+    router.refresh()
+  }
+  const createMutation = useEntityMutation({ onSuccess: refresh, successMessage: 'Mission créée' })
+  const refMutation = useEntityMutation()
+  const create = trpc.mission.create.useMutation(createMutation)
+  const newJobTitle = trpc.mission.createJobTitle.useMutation(refMutation)
 
   return (
-    <DashboardPage icon={<Briefcase className="size-5" />} title="Missions" description={description}>
+    <DashboardPage
+      icon={<Briefcase className="size-5" />}
+      title="Missions"
+      description={description}
+      actions={
+        <Button variant="accent" className="shadow-md shadow-accent/20" onClick={() => setOpen(true)}>
+          <Plus className="size-4" />
+          Nouvelle mission
+        </Button>
+      }
+    >
       <ListKanbanShell
         view={view}
         onViewChange={setView}
@@ -30,6 +63,16 @@ export function MissionsPage({ rows, kanban }: Props) {
         kanbanDescription="Glissez une carte pour changer le statut."
         listView={<MissionList rows={rows} />}
         kanbanView={<MissionKanban missions={kanban} />}
+      />
+      <MissionFormModal
+        open={open}
+        pharmacies={pharmacies}
+        jobTitles={jobTitles}
+        recruiters={recruiters}
+        submitting={create.isPending}
+        onClose={() => setOpen(false)}
+        onSubmit={(data) => create.mutate(data)}
+        onCreateJobTitle={(name) => newJobTitle.mutateAsync({ name })}
       />
     </DashboardPage>
   )

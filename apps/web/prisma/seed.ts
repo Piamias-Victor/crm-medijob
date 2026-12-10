@@ -2,6 +2,7 @@ import { PrismaClient } from '@prisma/client'
 import { PIPELINE_STAGES, SOFTWARES, GROUPEMENTS, JOB_TITLES, COMPATIBILITY } from './seed-data'
 import { seedUsers } from './seed-users'
 import { seedDemo } from './seed-demo'
+import { seedDemoRich } from './seed-demo-rich'
 
 const prisma = new PrismaClient()
 
@@ -61,6 +62,7 @@ async function main() {
   )
   await seedCompatibility()
   await seedDemo(prisma)
+  await seedDemoRich(prisma)
 }
 
 main()
