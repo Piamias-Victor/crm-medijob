@@ -15,7 +15,7 @@
 | Issue | Titre | PR | Gate | Notes |
 |-------|-------|----|------|-------|
 | #526 | ADR + CONTEXT + gitignore | #533 | lint:prompts+lines | merged |
-| #527 | Schema | | | |
+| #527 | Schema | #534 | typecheck+unit tests | merged — migrate ran on Neon URL in .env |
 | #528 | Parser | | | |
 | #529 | Matching | | | |
 | #530 | CLI | | | |
@@ -34,7 +34,8 @@
 
 ## À vérifier par Victor
 
-(à remplir après apply local)
+- **Migration `20260929140000_finance_line_excel_import`** applied via `prisma migrate deploy` against Neon DATABASE_URL in `apps/web/.env` — confirm this is local/dev, not staging/prod.
+- (apply Excel later)
 
 ## Liens
 
