@@ -67,14 +67,18 @@ export function makeJobOfferRepository(db: PrismaClient = defaultDb) {
           _count: { select: { applications: true } },
         },
       }),
-    listBoardListingIds: async () => {
+    listBoardListings: async () => {
       const rows = await db.jobOffer.findMany({
         where: { boardListingId: { not: null }, ...NOT_DELETED },
-        select: { boardListingId: true },
+        select: { boardListingId: true, status: true, publishedAt: true },
       })
       return rows
-        .map((row) => row.boardListingId)
-        .filter((id): id is string => Boolean(id))
+        .filter((row): row is typeof row & { boardListingId: string } => Boolean(row.boardListingId))
+        .map((row) => ({
+          listingId: row.boardListingId,
+          status: row.status,
+          publishedAt: row.publishedAt,
+        }))
     },
     softDelete: (id: string) =>
       db.jobOffer.update({ where: { id }, data: { deletedAt: new Date() } }),

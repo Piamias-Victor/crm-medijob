@@ -47,7 +47,7 @@ export function makeApplicationRouterDeps(
       cvUrl: null,
     }),
     copyCvUrl: vi.fn().mockResolvedValue(null),
-    listOwnedListingIds: vi.fn().mockResolvedValue([]),
+    listOwnedListings: vi.fn().mockResolvedValue([]),
     findByBoardSubmissionIds: vi.fn().mockResolvedValue([]),
     createFromIngest: vi.fn(),
     ...overrides,

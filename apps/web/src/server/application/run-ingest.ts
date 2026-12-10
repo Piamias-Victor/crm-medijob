@@ -9,7 +9,7 @@ export async function runApplicationIngest() {
   const port = createSupabaseApplicationsPort({ url: config.url, secret: config.secret })
   return syncApplications({
     listSubmissions: () => port.listSubmissions(),
-    listOwnedListingIds: () => defaultApplicationDeps.listOwnedListingIds(),
+    listOwnedListings: () => defaultApplicationDeps.listOwnedListings(),
     findByBoardSubmissionIds: defaultApplicationDeps.findByBoardSubmissionIds,
     createPending: defaultApplicationDeps.createFromIngest,
   })

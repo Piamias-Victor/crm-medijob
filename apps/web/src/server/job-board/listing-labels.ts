@@ -1,5 +1,7 @@
 import type { ContractType } from '@prisma/client'
 
+export const BOARD_ENTREPRISE = 'Medijob'
+
 const CONTRACT_LABEL: Record<ContractType, string> = {
   CDI: 'CDI',
   CDD: 'CDD',

@@ -4,6 +4,10 @@ import type { BoardApplication } from '@/server/job-board/applications-port'
 
 const owned = 'listing-1'
 
+function listings() {
+  return [{ listingId: owned, status: 'PUBLIEE' as const, publishedAt: new Date('2026-07-01') }]
+}
+
 function row(overrides: Partial<BoardApplication> = {}): BoardApplication {
   return {
     id: 'sub-1',
@@ -25,7 +29,7 @@ describe('syncApplications', () => {
     const createPending = vi.fn()
     const result = await syncApplications({
       listSubmissions: async () => [row()],
-      listOwnedListingIds: async () => [owned],
+      listOwnedListings: async () => listings(),
       findByBoardSubmissionIds: async () => [],
       createPending,
     })
@@ -48,7 +52,7 @@ describe('syncApplications', () => {
     const createPending = vi.fn()
     const result = await syncApplications({
       listSubmissions: async () => [row()],
-      listOwnedListingIds: async () => [owned],
+      listOwnedListings: async () => listings(),
       findByBoardSubmissionIds: async () => [{ boardSubmissionId: 'sub-1' }],
       createPending,
     })
@@ -56,22 +60,22 @@ describe('syncApplications', () => {
     expect(createPending).not.toHaveBeenCalled()
   })
 
-  it('skips spontaneous rows without offre_id', async () => {
+  it('attaches a spontaneous row to the only published listing', async () => {
     const createPending = vi.fn()
     await syncApplications({
-      listSubmissions: async () => [row({ offre_id: null })],
-      listOwnedListingIds: async () => [owned],
+      listSubmissions: async () => [row({ offre_id: null, created_at: '2026-08-01T10:00:00.000Z' })],
+      listOwnedListings: async () => listings(),
       findByBoardSubmissionIds: async () => [],
       createPending,
     })
-    expect(createPending).not.toHaveBeenCalled()
+    expect(createPending.mock.calls[0]?.[0]).toMatchObject({ boardListingId: owned })
   })
 
   it('skips submissions whose listing id is not owned by the CRM', async () => {
     const createPending = vi.fn()
     await syncApplications({
       listSubmissions: async () => [row({ offre_id: 'legacy-t4s' })],
-      listOwnedListingIds: async () => [owned],
+      listOwnedListings: async () => listings(),
       findByBoardSubmissionIds: async () => [],
       createPending,
     })

@@ -1,5 +1,6 @@
 import type { BoardListing } from '@/server/job-board/port'
 import {
+  BOARD_ENTREPRISE,
   boardContractLabel,
   boardDepartement,
   boardHoursLabel,
@@ -15,7 +16,7 @@ export function toBoardListing(source: ListingSource): BoardListing {
     titre: source.title,
     metier: source.mission.jobTitleName,
     description: source.content,
-    entreprise: source.pharmacy.name,
+    entreprise: BOARD_ENTREPRISE,
     ville,
     code_postal: source.pharmacy.postalCode,
     departement: boardDepartement(source.pharmacy.postalCode),

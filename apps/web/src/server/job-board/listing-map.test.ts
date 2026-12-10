@@ -26,9 +26,9 @@ const source = {
 }
 
 describe('toBoardListing', () => {
-  it('uses pharmacy name and env email, never source_crm_id', () => {
+  it('uses Medijob as entreprise, never source_crm_id', () => {
     const listing = toBoardListing(source)
-    expect(listing.entreprise).toBe('Pharmacie du Parc')
+    expect(listing.entreprise).toBe('Medijob')
     expect(listing.contact_email).toBe('offres@medijob.fr')
     expect(listing.mise_en_avant).toBe(false)
     expect(listing).not.toHaveProperty('source_crm_id')

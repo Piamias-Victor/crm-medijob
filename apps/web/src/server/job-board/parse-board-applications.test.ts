@@ -8,4 +8,19 @@ describe('parseBoardApplications', () => {
     ])
     expect(rows[0]?.offre_id).toBeNull()
   })
+
+  it('skips rows with empty email instead of failing the batch', () => {
+    const rows = parseBoardApplications([
+      { id: 'legacy', prenom: 'X', nom: 'Y', email: '' },
+      {
+        id: 'ok',
+        offre_id: 'listing-1',
+        prenom: 'Léa',
+        nom: 'Martin',
+        email: 'lea@site.fr',
+      },
+    ])
+    expect(rows).toHaveLength(1)
+    expect(rows[0]?.id).toBe('ok')
+  })
 })

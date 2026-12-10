@@ -16,7 +16,7 @@ export type ApplicationDeps = {
   markAccepted: typeof applicationRepository.markAccepted
   findById: typeof applicationRepository.findById
   copyCvUrl: (sourceUrl: string, applicationId: string) => Promise<string | null>
-  listOwnedListingIds: typeof jobOfferRepository.listBoardListingIds
+  listOwnedListings: typeof jobOfferRepository.listBoardListings
   findByBoardSubmissionIds: typeof applicationRepository.findByBoardSubmissionIds
   createFromIngest: typeof applicationRepository.createFromIngest
 }
@@ -38,7 +38,7 @@ export const defaultApplicationDeps: ApplicationDeps = {
   findById: (id) => applicationRepository.findById(id),
   copyCvUrl: (sourceUrl, applicationId) =>
     copyRemoteCvToBlob(sourceUrl, applicationId, vercelBlobClient),
-  listOwnedListingIds: () => jobOfferRepository.listBoardListingIds(),
+  listOwnedListings: () => jobOfferRepository.listBoardListings(),
   findByBoardSubmissionIds: (ids) => applicationRepository.findByBoardSubmissionIds(ids),
   createFromIngest: (data) => applicationRepository.createFromIngest(data),
 }
