@@ -22,4 +22,20 @@ describe('parseCsv', () => {
     const text = 'Nom\nA\n\n'
     expect(parseCsv(text).rows).toEqual([['A']])
   })
+
+  it('keeps quoted cells that contain newlines', () => {
+    const text = 'Nom;Notes\n"Pharma";"ligne 1\nligne 2"\n'
+    expect(parseCsv(text)).toEqual({
+      headers: ['Nom', 'Notes'],
+      rows: [['Pharma', 'ligne 1\nligne 2']],
+    })
+  })
+
+  it('parses comma-separated CSV when header uses commas', () => {
+    const text = 'id_unique,title\n"1622-33","préparateur"\n'
+    expect(parseCsv(text)).toEqual({
+      headers: ['id_unique', 'title'],
+      rows: [['1622-33', 'préparateur']],
+    })
+  })
 })

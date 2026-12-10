@@ -103,7 +103,7 @@ An admin-defined rule that a Candidate with a given JobTitle can match a Mission
 _Avoid_: Correspondance métier, matching métier (as entity name)
 
 **Mission**:
-A staffing need at a Pharmacy — any contract type (CDI, CDD, intérim, vacation), with a structured JobTitle. Tracked operationally from identification through placement or cancellation. Created by a recruiter in the CRM — not imported from Badakan.
+A staffing need at a Pharmacy — any contract type (CDI, CDD, intérim, vacation), with a structured JobTitle. Tracked operationally from identification through placement or cancellation. Created by a recruiter in the CRM, or imported from T4S (`Mission.t4sId`) — not imported from Badakan.
 _Avoid_: Poste, besoin, vacation (as entity name), annonce, Badakan mission
 
 **Badakan mission**:
